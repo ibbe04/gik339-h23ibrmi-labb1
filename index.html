@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GIK339 - Labb 1 (ibra)</title>
+
+  <!-- Reflektion uppgift 1:
+       1. Placeringen av <script>-taggen påverkar när JavaScript körs i förhållande till DOM:
+          - Om <script> ligger i <head> utan defer/async försöker scriptet köra innan HTML-parsning
+            är klar, vilket kan leda till att DOM-element inte finns ännu.
+          - Om <script> ligger i slutet av <body> så har HTML redan laddats när scriptet körs,
+            vilket är en enkel strategi för att undvika att scriptet försöker nå icke-existerande element.
+       2. Attributet "defer":
+          - När du använder <script src="..." defer> så laddas skriptet parallellt under HTML-laddningen
+            men körs först när hela dokumentet är parsad (DOMContentLoaded). Det kombinerar snabb laddning
+            med att säkerställa att DOM finns tillgänglig när scriptet körs.
+  -->
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>GIK339 — Labb 1 (ibra)</h1>
+    <p>Öppna webbläsarens konsol för att se utskrifter från script.js.</p>
+  </main>
+</body>
+</html>
